@@ -3,962 +3,901 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F8F6EF">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF7F2">
 <title>The Corridor Chronicles — Divanshika</title>
+
+<!-- Custom 09 favicon -->
+<link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23234E3C'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='25' fill='%23FAF7F2'%3E09%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --paper:#F8F6EF;
-  --cream:#F0EDE3;
-  --white:#FFFEFA;
+  --paper:#FAF7F2;
+  --white:#FFFEFB;
   --green:#234E3C;
-  --green2:#356B50;
   --blue:#3B82F6;
   --amber:#D97706;
-  --red:#B84A3B;
-  --ink:#202921;
-  --muted:#81847A;
-  --line:#DDDCD0;
-  --mono:'DM Mono',monospace;
-  --heading:'Space Grotesk',sans-serif;
-  --body:'Plus Jakarta Sans',sans-serif;
-  --hand:'Caveat',cursive;
-  --shadow:0 15px 45px rgba(35,48,35,.07);
+  --ink:#1F2937;
+  --muted:#77786F;
+  --line:#E7E0D5;
+  --shadow:5px 6px 0 rgba(35,78,60,.07);
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
+* { box-sizing:border-box; margin:0; padding:0; }
 
-html {scroll-behavior:smooth}
+html { scroll-behavior:smooth; scroll-padding-top:100px; }
 
 body {
-  background:var(--paper);
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.12' filter='url(%23n)'/%3E%3C/svg%3E");
   color:var(--ink);
-  font-family:var(--body);
+  font-family:'Plus Jakarta Sans',sans-serif;
   overflow-x:hidden;
 }
 
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:100;
-  opacity:.15;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+button { font:inherit; cursor:pointer; }
+a { color:inherit; text-decoration:none; }
+
+.container { width:min(1080px,90%); margin:auto; }
+
+section {
+  padding:105px 0;
+  position:relative;
+  scroll-margin-top:85px;
 }
 
-button {font:inherit;cursor:pointer}
-a {color:inherit;text-decoration:none}
-svg {display:block}
-
-.container {width:min(1120px,89%);margin:auto}
-section {padding:115px 0;position:relative}
-
-.mono {
-  font-family:var(--mono);
-  text-transform:uppercase;
-  letter-spacing:1.5px;
+h1,h2,h3 {
+  font-family:'Space Grotesk',sans-serif;
+  letter-spacing:-1.4px;
 }
 
 .kicker {
-  font-family:var(--mono);
   font-size:10px;
+  font-weight:700;
+  letter-spacing:2.5px;
   color:var(--green);
-  letter-spacing:2px;
   text-transform:uppercase;
 }
 
 .section-title {
-  font-family:var(--heading);
-  font-size:clamp(38px,6vw,65px);
-  line-height:1.03;
-  letter-spacing:-3px;
-  font-weight:700;
+  font-size:clamp(34px,5vw,53px);
+  line-height:1.12;
+  margin:14px 0;
 }
 
-.section-desc {
-  font-size:13px;
-  line-height:2;
+.section-subtitle {
   color:var(--muted);
-  max-width:520px;
-  margin-top:18px;
+  font-size:13px;
+  line-height:1.9;
+  max-width:550px;
+  margin-bottom:45px;
 }
 
-.center {text-align:center}
-.center .section-desc {margin:18px auto 0}
+.center { text-align:center; }
+.center .section-subtitle { margin:0 auto 45px; }
 
-/* TOP NAVIGATION */
+/* SCROLL PROGRESS */
+
+#scrollProgress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0%;
+  background:var(--green);
+  z-index:1000;
+  transition:width .08s linear;
+}
+
+/* SVG ICONS */
+
+.icon {
+  width:43px;
+  height:43px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* NAVIGATION */
 
 .nav {
-  height:76px;
-  border-bottom:1px solid var(--line);
+  min-height:75px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:0 5.5%;
+  gap:20px;
+  border-bottom:1px solid var(--line);
+  width:90%;
+  max-width:1080px;
+  margin:auto;
   position:relative;
   z-index:20;
-  background:rgba(248,246,239,.93);
-  backdrop-filter:blur(12px);
 }
 
-.logo {
-  font-family:var(--heading);
+.brand {
+  font-family:'Space Grotesk';
+  font-size:16px;
   font-weight:700;
-  font-size:18px;
-  letter-spacing:-1px;
+  white-space:nowrap;
 }
 
-.logo span {color:var(--green)}
+.brand span { color:var(--green); }
+
+.nav-label {
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:1.5px;
+  font-weight:700;
+  white-space:nowrap;
+}
 
 .nav-links {
   display:flex;
-  gap:27px;
-  font-size:10px;
-  color:#777C72;
-  font-weight:600;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:16px;
 }
 
-.nav-links a:hover {color:var(--green)}
-
-.nav-date {
-  font-family:var(--mono);
+.nav-links a {
   font-size:9px;
-  color:var(--green);
-  letter-spacing:1px;
+  font-weight:700;
+  letter-spacing:.8px;
+  color:#77786F;
+  transition:.2s;
 }
 
-.mobile-menu {display:none}
+.nav-links a:hover { color:var(--green); }
 
 /* HERO */
 
 .hero {
   min-height:790px;
-  min-height:calc(100svh - 76px);
+  min-height:calc(100svh - 75px);
   display:flex;
   align-items:center;
+  padding:90px 0;
   overflow:hidden;
-  padding:80px 0;
-  position:relative;
 }
 
-.hero-grid {
-  display:grid;
-  grid-template-columns:1.3fr .7fr;
-  align-items:center;
-  gap:30px;
+.hero-inner {
+  width:min(1000px,90%);
+  margin:auto;
   position:relative;
   z-index:2;
 }
 
-.hero-label {
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  padding:10px 13px;
+.hero-kicker {
+  display:inline-block;
+  padding:10px 15px;
   border:1px solid var(--green);
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:1.5px;
   color:var(--green);
-  margin-bottom:34px;
-}
-
-.hero-label:before {
-  content:"";
-  width:7px;
-  height:7px;
-  background:var(--amber);
-  border-radius:50%;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:32px;
 }
 
 .hero h1 {
-  font-family:var(--heading);
-  font-size:clamp(58px,8.7vw,112px);
-  line-height:.92;
-  letter-spacing:-6px;
+  font-size:clamp(53px,9vw,105px);
+  line-height:.99;
+  max-width:950px;
   font-weight:700;
+  overflow-wrap:break-word;
 }
 
-.hero h1 .green {color:var(--green)}
-.hero h1 .outline {
-  color:transparent;
-  -webkit-text-stroke:1.5px var(--green);
-}
+.hero h1 span { color:var(--green); }
 
-.hero-copy {
-  max-width:540px;
-  color:#73786D;
-  font-size:13px;
+.hero-desc {
+  max-width:650px;
+  margin:30px 0;
+  color:#666A62;
+  font-size:14px;
   line-height:2.1;
-  margin:29px 0;
 }
 
-.button-main {
-  background:var(--green);
+.primary-btn {
+  padding:16px 24px;
   border:1px solid var(--green);
+  background:var(--green);
   color:white;
-  padding:16px 23px;
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
-  letter-spacing:.5px;
   transition:.3s;
 }
 
-.button-main:hover {
+.primary-btn:hover {
   background:transparent;
   color:var(--green);
-  transform:translateY(-4px);
-  box-shadow:5px 5px 0 rgba(35,78,60,.12);
+  transform:translateY(-3px);
 }
 
-.hero-footer {
-  display:flex;
-  gap:24px;
-  flex-wrap:wrap;
+.hero-meta {
   margin-top:75px;
-  color:#99988E;
-  font-family:var(--mono);
-  font-size:9px;
-}
-
-.hero-art {
-  min-height:440px;
   display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-}
-
-.hero-poster {
-  width:285px;
-  height:375px;
-  background:var(--green);
-  color:var(--paper);
-  padding:24px;
-  position:relative;
-  transform:rotate(4deg);
-  box-shadow:13px 15px 0 #D9D6C8;
-  transition:.5s;
-}
-
-.hero-poster:hover {transform:rotate(0deg) translateY(-8px)}
-
-.poster-top {
-  display:flex;
-  justify-content:space-between;
-  font-family:var(--mono);
+  gap:30px;
+  flex-wrap:wrap;
+  color:#99958B;
   font-size:9px;
-  letter-spacing:1px;
-}
-
-.poster-number {
-  font-family:var(--heading);
-  font-size:122px;
-  font-weight:700;
-  letter-spacing:-10px;
-  line-height:1;
-  margin-top:42px;
-}
-
-.poster-title {
-  font-family:var(--heading);
-  font-size:34px;
-  line-height:1;
+  letter-spacing:1.8px;
   font-weight:700;
 }
 
-.poster-bottom {
-  position:absolute;
-  bottom:22px;
-  left:24px;
-  right:24px;
-  border-top:1px solid rgba(255,255,255,.4);
-  padding-top:13px;
-  display:flex;
-  justify-content:space-between;
-  font-family:var(--mono);
-  font-size:8px;
-  letter-spacing:1px;
-}
+/* AMBIENT LINE ART */
 
-.poster-sticker {
+.ambient {
   position:absolute;
-  width:94px;
-  height:94px;
-  background:var(--amber);
-  color:white;
-  border-radius:50%;
-  right:-42px;
-  top:95px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  font-family:var(--mono);
-  font-size:10px;
-  line-height:1.6;
-  transform:rotate(13deg);
-}
-
-.hero-decoration {
-  position:absolute;
-  opacity:.1;
-  pointer-events:none;
   color:var(--green);
+  opacity:.12;
+  pointer-events:none;
+  animation:drift 8s ease-in-out infinite;
 }
 
-.hero-decoration.one {width:120px;left:3%;top:15%}
-.hero-decoration.two {width:90px;right:4%;bottom:12%}
+.ambient.dna { width:100px; right:9%; top:20%; }
+.ambient.drop { width:55px; right:23%; bottom:17%; animation-delay:2s; }
 
-/* SECTION HEADERS */
-
-.chapter {
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  gap:20px;
-  border-bottom:1px solid var(--line);
-  padding-bottom:28px;
-  margin-bottom:48px;
-}
-
-.chapter-number {
-  font-family:var(--mono);
-  font-size:11px;
-  color:var(--amber);
-  letter-spacing:2px;
+@keyframes drift {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50% { transform:translateY(-22px) rotate(5deg); }
 }
 
 /* STORY */
 
 .story-section {
-  background:var(--cream);
-}
-
-.story-layout {
-  display:grid;
-  grid-template-columns:.4fr 1.6fr;
-  gap:45px;
-  align-items:start;
-}
-
-.story-side {
-  font-family:var(--mono);
-  font-size:9px;
-  color:#929184;
-  line-height:2;
-  padding-top:10px;
+  background:#F1EFE6;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
 }
 
 .story-card {
+  max-width:780px;
+  margin:auto;
   background:var(--white);
-  padding:clamp(32px,6vw,65px);
-  position:relative;
-  border:1px solid #E4E0D4;
+  border:1px solid #E5DED0;
+  padding:clamp(30px,6vw,65px);
   box-shadow:var(--shadow);
+  position:relative;
 }
 
-.story-card:before {
-  content:"";
-  position:absolute;
-  left:0;
-  top:0;
-  width:7px;
-  height:100%;
-  background:var(--green);
-}
-
-.archive-label {
-  color:var(--amber);
-  font-family:var(--mono);
+.story-index {
   font-size:10px;
+  color:var(--amber);
+  font-weight:700;
   letter-spacing:2px;
 }
 
 .story-card h3 {
-  font-family:var(--heading);
-  font-size:clamp(30px,4.4vw,49px);
-  line-height:1.1;
-  letter-spacing:-2px;
-  margin:24px 0;
+  font-size:clamp(27px,4vw,40px);
+  margin:22px 0;
+  line-height:1.2;
 }
 
 .story-card p {
-  color:#6F756B;
-  font-size:13px;
-  line-height:2.2;
+  font-size:14px;
+  line-height:2.1;
+  color:#686B63;
 }
 
-.story-foot {
-  display:flex;
-  justify-content:space-between;
+.story-bottom {
   border-top:1px dashed var(--line);
   padding-top:20px;
-  margin-top:30px;
-  font-family:var(--mono);
+  margin-top:28px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
   font-size:9px;
-  color:#989589;
+  letter-spacing:1.5px;
+  color:#9A9589;
+  font-weight:700;
 }
 
 /* TIMELINE */
 
-.timeline-section {background:var(--green);color:var(--paper)}
-
-.timeline-section .kicker {color:#B7D3BD}
-.timeline-section .section-desc {color:#C3D0C2}
-
-.timeline-section .chapter {
-  border-color:rgba(255,255,255,.2);
-}
-
-.timeline-section .chapter-number {color:#E2B46E}
+.timeline-section { overflow:hidden; }
 
 .timeline {
+  max-width:770px;
+  margin:55px auto 0;
   position:relative;
-  max-width:850px;
-  margin:65px auto 0;
 }
 
-.timeline:before {
+.timeline::before {
   content:"";
   position:absolute;
-  left:28px;
   top:10px;
-  bottom:15px;
+  bottom:10px;
+  left:17px;
   width:1px;
-  background:rgba(255,255,255,.28);
+  background:#C9D4C9;
 }
 
-.time-item {
-  display:grid;
-  grid-template-columns:58px 1fr;
-  gap:25px;
-  margin-bottom:55px;
+.milestone {
   position:relative;
+  padding-left:65px;
+  padding-bottom:52px;
 }
 
-.time-item:last-child {margin-bottom:0}
+.milestone:last-child { padding-bottom:0; }
 
-.time-index {
-  width:58px;
-  height:58px;
-  border:1px solid rgba(255,255,255,.4);
+.timeline-dot {
+  position:absolute;
+  left:10px;
+  top:3px;
+  width:15px;
+  height:15px;
+  border:3px solid var(--paper);
+  outline:1px solid var(--green);
   background:var(--green);
-  display:grid;
-  place-items:center;
-  font-family:var(--mono);
-  font-size:12px;
-  position:relative;
-  z-index:2;
+  border-radius:50%;
 }
 
-.time-content small {
-  color:#C9B27D;
-  font-family:var(--mono);
-  font-size:9px;
+.milestone small {
+  color:var(--amber);
+  font-size:10px;
+  font-weight:700;
   letter-spacing:2px;
 }
 
-.time-content h3 {
-  font-family:var(--heading);
-  font-size:27px;
-  margin:10px 0;
+.milestone h3 {
+  font-size:24px;
+  margin:9px 0;
 }
 
-.time-content p {
-  max-width:600px;
-  font-size:12px;
-  line-height:2;
-  color:#C6D1C5;
+.milestone p {
+  font-size:13px;
+  line-height:1.9;
+  color:var(--muted);
+  max-width:590px;
 }
 
 /* FACTS */
 
-.facts-section {background:var(--paper)}
+.facts-section {
+  background:#F1EFE6;
+}
 
 .facts-grid {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
 }
 
-.fact {
+.fact-card {
   background:var(--white);
   border:1px solid var(--line);
-  padding:25px 21px;
-  min-height:330px;
+  padding:30px;
   position:relative;
-  transition:.35s;
-  overflow:hidden;
+  transition:.3s;
 }
 
-.fact:hover {
-  transform:translateY(-8px);
+.fact-card:hover {
+  transform:translateY(-5px);
   box-shadow:var(--shadow);
 }
 
-.fact:nth-child(2) {background:#F0F4F7}
-.fact:nth-child(3) {background:#F2F1E9}
-.fact:nth-child(4) {background:#F9F0E2}
-
 .fact-number {
-  font-family:var(--heading);
-  font-size:65px;
-  color:#D7D8CC;
-  line-height:1;
+  font-family:'Space Grotesk';
+  font-size:42px;
+  color:#D8D7C9;
   font-weight:700;
 }
 
 .fact-tag {
-  font-family:var(--mono);
-  font-size:8px;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.8px;
   color:var(--green);
-  letter-spacing:1px;
-  margin-top:25px;
+  margin:16px 0 9px;
 }
 
-.fact h3 {
-  font-family:var(--heading);
-  font-size:23px;
-  line-height:1.2;
-  margin:12px 0;
+.fact-card h3 {
+  font-size:24px;
+  margin-bottom:13px;
 }
 
-.fact p {
-  font-size:11px;
-  color:#73786F;
+.fact-card p {
+  font-size:12px;
   line-height:2;
+  color:var(--muted);
 }
 
-.fact-line {
-  position:absolute;
-  height:4px;
-  width:45px;
-  background:var(--amber);
-  bottom:0;
-  left:21px;
+/* SUBJECT DIAGNOSTIC */
+
+.diagnostic-control {
+  margin:0 auto 30px;
+  display:block;
+  border:1px solid var(--green);
+  background:transparent;
+  color:var(--green);
+  padding:12px 17px;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  transition:.25s;
+}
+
+.diagnostic-control:hover {
+  background:var(--green);
+  color:white;
+}
+
+.diagnostic-banner {
+  display:none;
+  max-width:770px;
+  margin:0 auto 28px;
+  padding:17px 20px;
+  text-align:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:12px;
+  line-height:1.7;
+  border:1px solid;
+}
+
+.diagnostic-banner.error {
+  display:block;
+  color:#A52D27;
+  background:#FFF0ED;
+  border-color:#E7B4AA;
+  animation:shake .35s linear;
+}
+
+.diagnostic-banner.success {
+  display:block;
+  color:var(--green);
+  background:#E9F3EB;
+  border-color:#A7C8AE;
+}
+
+@keyframes shake {
+  0%,100% { transform:translateX(0); }
+  20%,60% { transform:translateX(-7px); }
+  40%,80% { transform:translateX(7px); }
 }
 
 /* HYDRATION */
 
-.hydration-section {
-  background:#E8F1F7;
-  overflow:hidden;
-}
+.hydration-section { background:#EAF2F8; }
 
 .hydration-layout {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:55px;
+  gap:60px;
   align-items:center;
 }
 
 .hydration-copy h2 {
-  font-family:var(--heading);
-  font-size:clamp(42px,6vw,68px);
-  line-height:1;
-  letter-spacing:-3px;
-  margin:23px 0;
+  font-size:clamp(37px,5vw,55px);
+  line-height:1.1;
+  margin:16px 0 20px;
 }
 
 .hydration-copy p {
-  color:#6D7C89;
+  color:#68798A;
   font-size:13px;
   line-height:2;
   max-width:430px;
 }
 
-.water-btn {
-  margin-top:28px;
+.hydration-control {
+  display:inline-block;
+  margin-top:27px;
   background:var(--blue);
   border:1px solid var(--blue);
   color:white;
-  padding:16px 24px;
+  padding:15px 22px;
   font-size:11px;
   font-weight:700;
   transition:.3s;
 }
 
-.water-btn:hover {
+.hydration-control:hover {
   background:transparent;
   color:var(--blue);
-  transform:translateY(-3px);
 }
 
-.water-dashboard {
-  background:rgba(255,255,255,.7);
-  border:1px solid rgba(59,130,246,.18);
-  padding:35px;
-  text-align:center;
-  box-shadow:8px 8px 0 rgba(59,130,246,.09);
-}
-
-.water-dashboard small {
-  font-family:var(--mono);
-  color:#7A91A3;
-  font-size:9px;
-  letter-spacing:2px;
+.vessel-area {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
 }
 
 .bottle {
-  width:135px;
-  height:255px;
-  margin:30px auto 20px;
-  border:3px solid #5E8DB4;
-  border-radius:20px 20px 27px 27px;
+  width:145px;
+  height:260px;
+  border:4px solid #4779A0;
+  border-radius:22px 22px 30px 30px;
   position:relative;
   overflow:hidden;
   background:rgba(255,255,255,.5);
 }
 
-.bottle:before {
+.bottle::before {
   content:"";
   position:absolute;
-  width:58px;
-  height:20px;
-  background:#5E8DB4;
-  top:-20px;
-  left:35px;
-  border-radius:6px 6px 0 0;
+  width:64px;
+  height:18px;
+  border:4px solid #4779A0;
+  border-bottom:none;
+  top:-18px;
+  left:37px;
+  border-radius:8px 8px 0 0;
+}
+
+.bottle-cap {
+  position:absolute;
+  height:13px;
+  width:72px;
+  top:-14px;
+  left:32px;
+  border-radius:5px 5px 0 0;
+  background:#4779A0;
 }
 
 .water {
-  height:30%;
   position:absolute;
   bottom:0;
   left:0;
-  right:0;
+  width:100%;
+  height:30%;
   background:rgba(59,130,246,.55);
-  transition:height 1.5s cubic-bezier(.2,.8,.2,1);
+  transition:height 1.4s cubic-bezier(.2,.8,.2,1);
 }
 
 .wave {
-  height:20px;
-  width:200%;
   position:absolute;
-  top:-10px;
+  width:200%;
+  height:25px;
+  top:-12px;
   left:-50%;
-  border-radius:50%;
-  background:rgba(59,130,246,.4);
+  border-radius:40%;
+  background:rgba(59,130,246,.35);
   animation:wave 4s linear infinite;
 }
 
-@keyframes wave {to{transform:rotate(360deg)}}
+@keyframes wave {
+  to { transform:rotate(360deg); }
+}
 
 .bottle-label {
   position:absolute;
-  z-index:2;
   top:43%;
-  width:100%;
   left:0;
-  font-family:var(--mono);
-  font-size:9px;
-  letter-spacing:1px;
-  color:#477AA4;
-}
-
-.water-value {
-  font-family:var(--heading);
-  font-size:39px;
+  width:100%;
+  text-align:center;
+  font-size:10px;
+  letter-spacing:2px;
   font-weight:700;
-  color:#3678BB;
+  color:#4779A0;
+  z-index:3;
 }
 
-.water-status {
-  font-family:var(--mono);
-  font-size:8px;
-  color:#8497A4;
+.water-percent {
+  margin-top:25px;
+  font-family:'Space Grotesk';
+  font-size:30px;
+  font-weight:700;
+  color:#4779A0;
+}
+
+.water-caption {
+  font-size:9px;
+  color:#72879A;
   letter-spacing:2px;
   margin-top:5px;
 }
 
+/* DISPATCH RECEIPT */
+
+.receipt {
+  width:min(100%,390px);
+  margin-top:30px;
+  padding:18px;
+  background:rgba(255,255,255,.75);
+  border:1px dashed #A8BBC9;
+  color:#536B7E;
+}
+
+.receipt-heading {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  border-bottom:1px dashed #BCCBD6;
+  padding-bottom:12px;
+  margin-bottom:12px;
+}
+
+.receipt-line {
+  font-size:10px;
+  line-height:1.8;
+  padding:7px 0;
+  border-bottom:1px solid #E0EAF0;
+  animation:receiptIn .45s ease both;
+}
+
+.receipt-line:last-child { border-bottom:none; }
+
+.receipt-empty {
+  color:#8B9CA8;
+  font-size:10px;
+  font-style:italic;
+}
+
+@keyframes receiptIn {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
 /* PASS */
 
-.pass-section {background:#EEECE3}
+.pass-section { background:#F3F0E8; }
 
 .pass {
-  background:#FFFDF5;
-  max-width:820px;
+  max-width:750px;
   margin:auto;
-  border:2px dashed #B8B2A4;
-  padding:clamp(25px,6vw,55px);
+  background:#FFFDF7;
+  border:2px dashed #B9B2A2;
+  padding:clamp(25px,5vw,48px);
   position:relative;
-  box-shadow:9px 10px 0 #DCD7C9;
   overflow:hidden;
+  box-shadow:7px 8px 0 #E2DDD2;
 }
 
-.pass:before,.pass:after {
-  content:"";
-  position:absolute;
-  width:22px;
-  height:22px;
-  border-radius:50%;
-  background:#EEECE3;
-  top:50%;
-  transform:translateY(-50%);
-  border:1px solid #D6D0C3;
-}
-
-.pass:before {left:-12px}
-.pass:after {right:-12px}
-
-.pass-header {
+.pass-top {
   display:flex;
   justify-content:space-between;
+  align-items:center;
   gap:15px;
   border-bottom:2px solid var(--ink);
-  padding-bottom:22px;
-  align-items:center;
+  padding-bottom:20px;
 }
 
-.pass-header h3 {
-  font-size:clamp(17px,3vw,27px);
-  letter-spacing:-1px;
+.pass-top h3 {
+  font-size:clamp(17px,3vw,25px);
+  letter-spacing:-.6px;
 }
 
-.pass-body {
-  padding:30px 0;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px;
+.pass-top small {
+  font-size:9px;
+  letter-spacing:1px;
+  color:var(--muted);
 }
 
-.pass-field {margin-bottom:22px}
+.pass-body { padding:27px 0; }
+
+.pass-field { margin-bottom:20px; }
 
 .pass-field small {
-  font-family:var(--mono);
+  color:#8A877D;
   font-size:9px;
   letter-spacing:2px;
-  color:#8C897E;
+  font-weight:700;
 }
 
 .pass-field p {
-  font-size:13px;
-  line-height:1.9;
-  margin-top:8px;
+  font-size:14px;
   font-weight:600;
+  margin-top:7px;
 }
 
 .pass-field .privileges {
+  font-size:12px;
+  line-height:2;
   font-weight:400;
-  color:#70756A;
+  color:#686B63;
 }
 
-.pass-footer {
+.pass-bottom {
+  border-top:1px dashed #CFC8BA;
+  padding-top:20px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  border-top:1px dashed var(--line);
-  padding-top:22px;
-  gap:15px;
+  gap:20px;
 }
 
-.pass-signature {
-  font-family:var(--hand);
+.signature {
+  font-family:'Caveat',cursive;
   font-size:29px;
   color:var(--green);
 }
 
-.stamp-button {
+.stamp-btn {
   border:1px solid var(--green);
-  background:var(--green);
-  color:white;
-  padding:14px 21px;
-  font-family:var(--mono);
-  font-size:9px;
+  color:var(--green);
+  background:transparent;
+  padding:12px 18px;
+  font-size:10px;
+  font-weight:700;
   letter-spacing:1px;
-  transition:.3s;
+  transition:.2s;
 }
 
-.stamp-button:hover {
+.stamp-btn:hover {
+  background:var(--green);
+  color:white;
+}
+
+.ink-stamp {
+  position:absolute;
+  top:43%;
+  right:10%;
+  width:125px;
+  height:125px;
+  border:5px double #B44437;
+  border-radius:50%;
+  color:#B44437;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-family:'Space Grotesk';
+  font-size:15px;
+  font-weight:700;
+  transform:rotate(-18deg) scale(3);
+  opacity:0;
+  pointer-events:none;
+  background:rgba(255,253,247,.4);
+}
+
+.ink-stamp.approved {
+  animation:stamp .65s cubic-bezier(.2,1.6,.5,1) forwards;
+}
+
+@keyframes stamp {
+  0% { transform:rotate(-18deg) scale(3); opacity:0; }
+  60% { transform:rotate(-18deg) scale(.85); opacity:1; }
+  100% { transform:rotate(-18deg) scale(1); opacity:.88; }
+}
+
+.save-pass-btn {
+  display:none;
+  width:100%;
+  margin-top:24px;
+  padding:16px;
+  background:var(--green);
+  border:1px solid var(--green);
+  color:white;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.1px;
+  transition:.25s;
+}
+
+.save-pass-btn:hover {
   background:transparent;
   color:var(--green);
 }
 
-.stamp {
-  position:absolute;
-  right:12%;
-  top:35%;
-  height:120px;
-  width:120px;
-  border:5px double var(--red);
-  color:var(--red);
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  font-family:var(--heading);
-  font-size:14px;
-  font-weight:700;
-  line-height:1.5;
-  transform:rotate(-17deg) scale(3);
-  opacity:0;
-  pointer-events:none;
-}
-
-.stamp.show {
-  animation:stampIn .65s cubic-bezier(.2,1.5,.5,1) forwards;
-}
-
-@keyframes stampIn {
-  0%{transform:rotate(-17deg) scale(3);opacity:0}
-  60%{transform:rotate(-17deg) scale(.85);opacity:1}
-  100%{transform:rotate(-17deg) scale(1);opacity:.88}
+.save-pass-btn.visible {
+  display:block;
+  animation:receiptIn .4s ease both;
 }
 
 /* WISHES */
 
 .wishes-grid {
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:0 45px;
-  max-width:850px;
-  margin:45px auto 0;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
 }
 
 .wish {
-  padding:25px 0;
-  border-bottom:1px solid var(--line);
   display:flex;
-  gap:20px;
+  gap:18px;
+  align-items:flex-start;
+  border-bottom:1px solid var(--line);
+  padding:20px 5px;
 }
 
 .wish-number {
-  font-family:var(--heading);
-  font-size:27px;
   color:var(--amber);
+  font-family:'Space Grotesk';
   font-weight:700;
+  font-size:18px;
 }
 
 .wish p {
-  color:#6E746A;
-  font-size:12px;
-  line-height:2;
+  font-size:13px;
+  line-height:1.9;
+  color:#686B63;
 }
 
-/* NOTE */
+/* FINAL NOTE */
 
-.note-section {background:#F0EDE3}
+.note-section { background:#F1EFE6; }
 
 .notebook {
-  max-width:800px;
+  max-width:760px;
   margin:auto;
-  padding:clamp(35px,7vw,75px);
-  background-color:#FFFEFA;
+  padding:55px clamp(25px,7vw,70px);
+  background-color:#FFFEFB;
   background-image:repeating-linear-gradient(
-    transparent 0,
-    transparent 39px,
-    #E2E8E3 40px
+    transparent,
+    transparent 35px,
+    #DFE6E5 36px
   );
-  border:1px solid #E2DDD0;
-  box-shadow:9px 11px 0 #DCD8CC;
-  transform:rotate(-.6deg);
-  transition:.4s;
+  border:1px solid #E4DED1;
+  box-shadow:5px 7px 0 #DDD8CE;
+  transform:rotate(-.5deg);
+  transition:.35s;
 }
 
 .notebook:hover {
-  transform:rotate(0) translateY(-5px);
-}
-
-.note-label {
-  font-family:var(--mono);
-  color:var(--amber);
-  font-size:9px;
-  letter-spacing:2px;
+  transform:rotate(0deg) translateY(-5px);
 }
 
 .notebook h2 {
-  font-family:var(--heading);
-  font-size:clamp(35px,5vw,55px);
-  margin:25px 0;
-  letter-spacing:-2px;
+  font-size:clamp(28px,5vw,43px);
+  margin-bottom:35px;
+  line-height:1.2;
 }
 
 .note-text {
-  font-family:var(--hand);
-  font-size:clamp(22px,3.2vw,28px);
-  line-height:40px;
-  color:#505B52;
+  font-family:'Caveat',cursive;
+  font-size:clamp(21px,3vw,26px);
+  line-height:36px;
+  color:#4D554F;
 }
 
-.note-text p {margin-bottom:15px}
+.note-text p { margin-bottom:15px; }
 
 .note-sign {
-  font-family:var(--hand);
-  font-size:30px;
-  color:var(--green);
   text-align:right;
+  font-family:'Caveat';
+  font-size:27px;
+  color:var(--green);
   margin-top:20px;
+}
+
+.personal-signature {
+  text-align:right;
+  font-family:'Caveat',cursive;
+  color:var(--green);
+  font-size:32px;
+  font-weight:600;
+  margin-top:5px;
 }
 
 /* FOOTER */
 
-.footer {
-  background:var(--green);
-  color:#E9EEE5;
-  padding:60px 0 25px;
-}
-
-.footer-main {
-  display:flex;
-  justify-content:space-between;
-  gap:30px;
-  padding-bottom:45px;
-  align-items:flex-end;
-}
-
-.footer-title {
-  font-family:var(--heading);
-  font-size:clamp(35px,6vw,65px);
-  letter-spacing:-3px;
-  line-height:1;
-}
-
-.footer-side {
-  font-family:var(--mono);
+footer {
+  padding:42px 20px;
+  text-align:center;
   font-size:9px;
-  line-height:2;
-  color:#C3D2C4;
-  text-align:right;
+  letter-spacing:2px;
+  color:#969287;
+  line-height:2.4;
 }
 
-.footer-bottom {
-  border-top:1px solid rgba(255,255,255,.2);
-  padding-top:20px;
-  display:flex;
-  justify-content:space-between;
-  font-family:var(--mono);
-  font-size:8px;
-  letter-spacing:1px;
-  color:#B6C6B7;
-  gap:15px;
-}
+footer strong { color:var(--green); }
 
 /* TOAST */
 
 .toast {
   position:fixed;
-  z-index:200;
   bottom:25px;
   left:50%;
-  width:min(440px,90%);
-  padding:19px 23px;
-  background:#FFFEFA;
-  border:1px solid var(--line);
-  border-left:4px solid var(--green);
-  box-shadow:var(--shadow);
-  font-size:11px;
-  line-height:1.9;
   transform:translate(-50%,150px);
   opacity:0;
-  transition:.45s;
+  background:#FFFDF7;
+  border:1px solid #DED7C9;
+  border-left:4px solid var(--green);
+  padding:19px 23px;
+  width:min(430px,90%);
+  box-shadow:5px 6px 0 rgba(0,0,0,.06);
+  z-index:100;
+  font-size:12px;
+  line-height:1.9;
+  transition:.5s;
 }
 
 .toast.show {
@@ -966,19 +905,19 @@ section {padding:115px 0;position:relative}
   opacity:1;
 }
 
-/* PARTICLES */
+/* GEOMETRIC PARTICLES */
 
 .particle {
   position:fixed;
   top:-20px;
-  z-index:300;
+  z-index:200;
   pointer-events:none;
   animation:fall 3.5s ease-in forwards;
 }
 
 @keyframes fall {
   to {
-    transform:translate(var(--drift),105vh) rotate(650deg);
+    transform:translate(var(--drift),105vh) rotate(600deg);
     opacity:0;
   }
 }
@@ -987,7 +926,7 @@ section {padding:115px 0;position:relative}
 
 .reveal {
   opacity:0;
-  transform:translateY(30px);
+  transform:translateY(28px);
   transition:opacity .8s ease,transform .8s ease;
 }
 
@@ -996,69 +935,179 @@ section {padding:115px 0;position:relative}
   transform:translateY(0);
 }
 
-/* BACK TO TOP */
-
-.top-button {
-  position:fixed;
-  bottom:22px;
-  right:22px;
-  width:43px;
-  height:43px;
-  border:1px solid var(--green);
-  background:var(--paper);
-  color:var(--green);
-  z-index:50;
-  opacity:0;
-  pointer-events:none;
-  transition:.3s;
-}
-
-.top-button.visible {
-  opacity:1;
-  pointer-events:auto;
-}
+/* MOBILE */
 
 @media(max-width:900px) {
-  .hero-grid {grid-template-columns:1fr  .7fr}
-  .hero h1 {font-size:clamp(53px,8vw,82px)}
-  .facts-grid {grid-template-columns:repeat(2,1fr)}
-  .story-layout {grid-template-columns:1fr;gap:20px}
-  .story-side {display:none}
+  .nav {
+    align-items:flex-start;
+    flex-direction:column;
+    justify-content:center;
+    padding:15px 0;
+    gap:12px;
+  }
+
+  .nav-links {
+    justify-content:flex-start;
+    gap:13px;
+  }
+
+  .nav-label { display:none; }
 }
 
-@media(max-width:650px) {
-  section {padding:78px 0}
-  .nav {height:65px}
-  .nav-links {display:none}
-  .nav-date {font-size:8px}
-  .hero {min-height:auto;padding:95px 0 70px}
-  .hero-grid {grid-template-columns:1fr;gap:50px}
-  .hero h1 {font-size:clamp(52px,12vw,75px);letter-spacing:-3px}
-  .hero-art {min-height:350px}
-  .hero-poster {width:245px;height:330px}
-  .poster-number {font-size:105px}
-  .poster-title {font-size:30px}
-  .hero-footer {margin-top:45px;gap:12px}
-  .section-title {letter-spacing:-2px}
-  .chapter {align-items:flex-start;flex-direction:column}
-  .facts-grid {grid-template-columns:1fr 1fr}
-  .fact {padding:20px 15px;min-height:330px}
-  .fact-number {font-size:48px}
-  .fact h3 {font-size:19px}
-  .fact p {font-size:10px}
-  .hydration-layout {grid-template-columns:1fr;gap:45px}
-  .pass-body {grid-template-columns:1fr}
-  .pass-footer {align-items:flex-start;flex-direction:column}
-  .stamp {width:95px;height:95px;font-size:11px;right:5%;top:40%}
-  .wishes-grid {grid-template-columns:1fr;gap:0}
-  .footer-main {flex-direction:column;align-items:flex-start}
-  .footer-side {text-align:left}
-  .footer-bottom {flex-direction:column}
+@media(max-width:700px) {
+  section { padding:75px 0; }
+
+  .hero { min-height:calc(90svh - 75px); }
+
+  .hero h1 { font-size:clamp(48px,12vw,75px); }
+
+  .hero-desc { font-size:12px; }
+
+  .hydration-layout {
+    grid-template-columns:1fr;
+    gap:55px;
+  }
+
+  .hydration-copy { text-align:center; }
+
+  .hydration-copy p { margin:auto; }
+
+  .facts-grid,.wishes-grid { grid-template-columns:1fr; }
+
+  .ambient.dna { right:2%; top:12%; width:60px; }
+
+  .pass-bottom {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .ink-stamp {
+    width:95px;
+    height:95px;
+    font-size:11px;
+    right:5%;
+  }
+
+  .hero-meta { gap:15px; }
+
+  .nav-links { gap:11px; }
 }
 
-@media(max-width:370px) {
-  .facts-grid {grid-template-columns:1fr}
-  .hero h1 {font-size:49px}
+@media(max-width:480px) {
+  .container,.hero-inner { width:88%; }
+
+  .nav { width:88%; }
+
+  .nav-links {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    width:100%;
+    gap:12px 7px;
+  }
+
+  .nav-links a {
+    font-size:8px;
+    white-space:nowrap;
+  }
+
+  .hero h1 {
+    font-size:clamp(43px,11vw,55px);
+    letter-spacing:-2px;
+  }
+
+  .hero-kicker {
+    font-size:8px;
+    letter-spacing:1.3px;
+  }
+
+  .section-title {
+    font-size:34px;
+    letter-spacing:-1px;
+  }
+
+  .story-card {
+    padding:25px 20px;
+  }
+
+  .story-card h3 {
+    font-size:27px;
+    overflow-wrap:anywhere;
+  }
+
+  .story-bottom {
+    flex-direction:column;
+    font-size:8px;
+  }
+
+  .milestone { padding-left:48px; }
+
+  .milestone h3 { font-size:21px; }
+
+  .fact-card { padding:24px 21px; }
+
+  .fact-card h3 { font-size:22px; }
+
+  .hydration-copy h2 {
+    font-size:39px;
+  }
+
+  .pass {
+    padding:23px 17px;
+    box-shadow:4px 5px 0 #E2DDD2;
+  }
+
+  .pass-top {
+    align-items:flex-start;
+  }
+
+  .pass-top h3 {
+    font-size:16px;
+    overflow-wrap:anywhere;
+  }
+
+  .pass-top .icon {
+    width:30px;
+    flex-shrink:0;
+  }
+
+  .pass-field p {
+    font-size:13px;
+    overflow-wrap:anywhere;
+  }
+
+  .ink-stamp {
+    width:77px;
+    height:77px;
+    border-width:3px;
+    font-size:9px;
+    right:5%;
+    top:43%;
+  }
+
+  .stamp-btn {
+    padding:11px 14px;
+  }
+
+  .notebook {
+    padding:42px 21px;
+    transform:none;
+  }
+
+  .notebook:hover { transform:translateY(-3px); }
+
+  .notebook h2 { font-size:29px; }
+
+  .note-text {
+    font-size:21px;
+    line-height:36px;
+  }
+
+  .personal-signature { font-size:29px; }
+
+  .hero-meta {
+    flex-direction:column;
+    gap:12px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -1067,146 +1116,141 @@ section {padding:115px 0;position:relative}
     transition-duration:.01ms!important;
     scroll-behavior:auto!important;
   }
-  .reveal {opacity:1;transform:none}
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAV -->
+<div id="scrollProgress"></div>
+
+<!-- SVG SYMBOLS -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+
+<symbol id="dna" viewBox="0 0 60 120">
+  <path d="M10 5 C55 25 5 45 50 60 C5 75 55 95 10 115"/>
+  <path d="M50 5 C5 25 55 45 10 60 C55 75 5 95 50 115"/>
+  <path d="M15 14 L45 14 M10 32 L50 32 M15 49 L45 49 M15 71 L45 71 M10 88 L50 88 M15 105 L45 105"/>
+</symbol>
+
+<symbol id="drop" viewBox="0 0 60 80">
+  <path d="M30 5 C30 5 7 35 7 49 A23 23 0 0 0 53 49 C53 35 30 5 30 5Z"/>
+  <path d="M18 49 Q19 62 30 64"/>
+</symbol>
+
+<symbol id="leaf" viewBox="0 0 60 60">
+  <path d="M8 52 C8 20 26 5 52 7 C53 32 37 51 8 52Z"/>
+  <path d="M8 52 Q27 31 46 14"/>
+  <path d="M24 36 L22 21 M34 27 L45 28"/>
+</symbol>
+
+</defs>
+</svg>
+
+<!-- NAVIGATION -->
 <nav class="nav">
-  <a class="logo" href="#">THE <span>CORRIDOR</span> CHRONICLES.</a>
+  <div class="brand">THE <span>CORRIDOR CHRONICLES</span></div>
+
+  <div class="nav-label">09 DECEMBER 2026</div>
 
   <div class="nav-links">
-    <a href="#story">THE BEGINNING</a>
+    <a href="#beginning">THE BEGINNING</a>
     <a href="#timeline">TIMELINE</a>
     <a href="#facts">THE FACTS</a>
-    <a href="#pass">BUNK PASS</a>
+    <a href="#hydration">HYDRATION</a>
+    <a href="#bunkpass">BUNK PASS</a>
+    <a href="#birthday-note">BIRTHDAY NOTE</a>
   </div>
-
-  <div class="nav-date">09 / 12 / 2026</div>
 </nav>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="top">
 
-  <div class="container hero-grid">
+  <svg class="icon ambient dna">
+    <use href="#dna"/>
+  </svg>
 
-    <div class="hero-copy-area reveal">
+  <svg class="icon ambient drop">
+    <use href="#drop"/>
+  </svg>
 
-      <div class="hero-label">9 DECEMBER / BIRTHDAY EDITION</div>
+  <div class="hero-inner reveal">
 
-      <h1>
-        Happy<br>
-        Birthday,<br>
-        <span class="green">Divanshika</span><span class="outline">.</span>
-      </h1>
+    <div class="hero-kicker">9 DECEMBER &nbsp; • &nbsp; BIRTHDAY EDITION</div>
 
-      <p class="hero-copy">
-        Celebrating the girl who can ace biology without trying,
-        treats maths like a personal enemy, turns every boring
-        lecture into a corridor tour, and runs strictly on good
-        food and five liters of water a day.
-      </p>
+    <h1>
+      Happy Birthday,<br>
+      <span>Divanshika Rattoree.</span>
+    </h1>
 
-      <button class="button-main" onclick="startCelebration()">
-        START THE BIRTHDAY ROAST & TOAST →
-      </button>
+    <p class="hero-desc">
+      Celebrating the girl who can ace biology without trying, treats
+      maths like a personal enemy, turns every boring lecture into a
+      corridor tour, and runs strictly on good food and five liters
+      of water a day.
+    </p>
 
-      <div class="hero-footer">
-        <span>CLASS 9 MEMORIES</span>
-        <span>ACADEMIC CHAOS</span>
-        <span>UNLIMITED WATER BREAKS</span>
-      </div>
+    <button class="primary-btn" onclick="startCelebration()">
+      Start the Birthday Roast & Toast
+    </button>
 
+    <div class="hero-meta">
+      <span>CLASS 9 MEMORIES</span>
+      <span>QUESTIONABLE ACADEMIC DECISIONS</span>
+      <span>UNLIMITED WATER BREAKS</span>
     </div>
 
-    <div class="hero-art reveal">
-
-      <div class="hero-poster">
-
-        <div class="poster-top">
-          <span>PERSONAL ARCHIVE</span>
-          <span>NO. 009</span>
-        </div>
-
-        <div class="poster-number">09</div>
-
-        <div class="poster-title">
-          THE<br>DAY IS<br>YOURS.
-        </div>
-
-        <div class="poster-bottom">
-          <span>DIVANSHIKA</span>
-          <span>DECEMBER</span>
-        </div>
-
-        <div class="poster-sticker">
-          OFFICIAL<br>BIRTHDAY<br>EDITION
-        </div>
-
-      </div>
-
-    </div>
   </div>
-
 </section>
 
-<!-- STORY -->
-<section class="story-section" id="story">
-  <div class="container">
+<!-- ORIGIN STORY -->
+<section class="story-section" id="beginning">
+  <div class="container reveal">
 
-    <div class="chapter reveal">
-      <div>
-        <div class="kicker">CHAPTER 01 / THE ORIGIN</div>
-        <h2 class="section-title">It Started With<br>Absolutely Nothing.</h2>
-      </div>
-      <div class="chapter-number">ARCHIVE / 001</div>
+    <div class="center">
+      <div class="kicker">CHAPTER 01 / THE BEGINNING</div>
+      <h2 class="section-title">It Started With Absolutely Nothing.</h2>
+      <p class="section-subtitle">
+        Class 9 Annual Day. A story of two people with absolutely
+        nothing to rehearse.
+      </p>
     </div>
 
-    <div class="story-layout">
+    <article class="story-card">
 
-      <div class="story-side reveal">
-        SCHOOL ARCHIVES<br>
-        CLASS 9<br>
-        ANNUAL DAY<br><br>
-        SUBJECT:<br>
-        FRIENDSHIP<br><br>
-        STATUS:<br>
-        ONGOING
+      <div class="story-index">FILE NO. 009 / CLASS 9</div>
+
+      <h3>We didn't participate. We just disappeared into the corridors.</h3>
+
+      <p>
+        If you trace back how we became friends, it didn’t happen in
+        class—it happened during Class 9 Annual Day practice. While
+        everyone else was busy rehearsing steps, memorizing lines,
+        and stressing over the stage, the two of us weren’t
+        participating in a single thing.
+      </p>
+
+      <br>
+
+      <p>
+        With nowhere to be, we just started roaming around the school
+        like we owned the place. Best non-participation decision
+        ever—and somehow we’ve been stuck with each other as friends
+        ever since.
+      </p>
+
+      <div class="story-bottom">
+        <span>DOCUMENTED SCHOOL HISTORY</span>
+        <span>STATUS: STILL FRIENDS</span>
       </div>
 
-      <article class="story-card reveal">
-
-        <div class="archive-label">FILE 009 — THE BEGINNING</div>
-
-        <h3>Where This Chaos Started: Class 9 Annual Day</h3>
-
-        <p>
-          If you trace back how we became friends, it didn’t happen
-          in class—it happened during Class 9 Annual Day practice.
-          While everyone else was busy rehearsing steps, memorizing
-          lines, and stressing over the stage, the two of us weren’t
-          participating in a single thing.
-        </p>
-
-        <br>
-
-        <p>
-          With nowhere to be, we just started roaming around the
-          school like we owned the place. Best non-participation
-          decision ever—and somehow we’ve been stuck with each
-          other as friends ever since.
-        </p>
-
-        <div class="story-foot">
-          <span>DOCUMENTED HISTORY</span>
-          <span>NO REGRETS RECORDED</span>
-        </div>
-
-      </article>
-    </div>
+    </article>
   </div>
 </section>
 
@@ -1214,89 +1258,89 @@ section {padding:115px 0;position:relative}
 <section class="timeline-section" id="timeline">
   <div class="container">
 
-    <div class="chapter reveal">
-      <div>
-        <div class="kicker">CHAPTER 02 / THE YEARS</div>
-        <h2 class="section-title">From Empty Corridors<br>to Today.</h2>
-      </div>
-      <div class="chapter-number">TIMELINE / 004</div>
+    <div class="center reveal">
+      <div class="kicker">CHAPTER 02 / THE PROGRESSION</div>
+      <h2 class="section-title">From Empty Corridors to Today.</h2>
+      <p class="section-subtitle">
+        An extremely unofficial timeline of how things got here.
+      </p>
     </div>
 
     <div class="timeline">
 
-      <div class="time-item reveal">
-        <div class="time-index">01</div>
-        <div class="time-content">
-          <small>CLASS 9 / ANNUAL DAY PRACTICE</small>
-          <h3>The Great Non-Participation</h3>
-          <p>
-            Zero stage rehearsals, zero lines to memorize, and hours
-            spent wandering around the school grounds doing absolutely
-            nothing productive.
-          </p>
-        </div>
+      <div class="milestone reveal">
+        <div class="timeline-dot"></div>
+        <small>MILESTONE 01 / CLASS 9</small>
+        <h3>Annual Day Practice</h3>
+        <p>
+          Zero stage rehearsals, zero lines to memorize, and hours
+          spent wandering around the school grounds doing absolutely
+          nothing productive.
+        </p>
       </div>
 
-      <div class="time-item reveal">
-        <div class="time-index">02</div>
-        <div class="time-content">
-          <small>THE CORRIDOR YEARS</small>
-          <h3>Professional Wandering</h3>
-          <p>
-            Turning boring periods into unscheduled walks. Whenever
-            class got dull, roaming here and there with zero destination
-            was always the plan.
-          </p>
-        </div>
+      <div class="milestone reveal">
+        <div class="timeline-dot"></div>
+        <small>MILESTONE 02 / THE CORRIDOR YEARS</small>
+        <h3>Professional Wandering</h3>
+        <p>
+          Turning boring periods into unscheduled walks. Whenever
+          class got dull, roaming here and there with zero destination
+          was always the plan.
+        </p>
       </div>
 
-      <div class="time-item reveal">
-        <div class="time-index">03</div>
-        <div class="time-content">
-          <small>BIOLOGY VS. MATHS</small>
-          <h3>The Academic Contradiction</h3>
-          <p>
-            Watching you effortlessly remember complex biology diagrams
-            while shutting down the second a maths equation appeared
-            on the board.
-          </p>
-        </div>
+      <div class="milestone reveal">
+        <div class="timeline-dot"></div>
+        <small>MILESTONE 03 / ACADEMIC CONTRAST</small>
+        <h3>Biology vs. Maths</h3>
+        <p>
+          Watching you effortlessly remember complex biology diagrams
+          while shutting down the second a maths equation appeared
+          on the board.
+        </p>
       </div>
 
-      <div class="time-item reveal">
-        <div class="time-index">04</div>
-        <div class="time-content">
-          <small>TODAY / 9 DECEMBER</small>
-          <h3>Still Causing Chaos</h3>
-          <p>
-            Another year older, still avoiding maths, still needing
-            snacks every two hours, and still one of the best friends
-            anyone could ask for.
-          </p>
-        </div>
+      <div class="milestone reveal">
+        <div class="timeline-dot"></div>
+        <small>MILESTONE 04 / 9 DECEMBER</small>
+        <h3>Another Year Older</h3>
+        <p>
+          Another year older, still avoiding maths, still needing
+          snacks every two hours, and still one of the best friends
+          anyone could ask for.
+        </p>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- FACTS -->
-<section id="facts">
+<!-- FOUR FACTS -->
+<section class="facts-section" id="facts">
   <div class="container">
 
-    <div class="chapter reveal">
-      <div>
-        <div class="kicker">CHAPTER 03 / THE INVESTIGATION</div>
-        <h2 class="section-title">Four Undeniable<br>Facts About You.</h2>
-      </div>
-      <div class="chapter-number">RESEARCH / 004</div>
+    <div class="center reveal">
+      <div class="kicker">CHAPTER 03 / SCIENTIFIC OBSERVATIONS</div>
+      <h2 class="section-title">Four Undeniable Facts About You.</h2>
+      <p class="section-subtitle">
+        All findings are based on extensive school-corridor research.
+      </p>
     </div>
+
+    <!-- DIAGNOSTIC -->
+    <button class="diagnostic-control" onclick="runDiagnostic()">
+      RUN SUBJECT DIAGNOSTIC
+    </button>
+
+    <div class="diagnostic-banner" id="diagnosticBanner"
+         role="status" aria-live="polite"></div>
 
     <div class="facts-grid">
 
-      <article class="fact reveal">
+      <article class="fact-card reveal">
         <div class="fact-number">01</div>
-        <div class="fact-tag">BIOLOGY DEPARTMENT</div>
+        <div class="fact-tag">ACADEMIC DEPARTMENT</div>
         <h3>The Biology Brain</h3>
         <p>
           You actually understand living systems, diagrams, and
@@ -1304,176 +1348,182 @@ section {padding:115px 0;position:relative}
           brain refuses to process basic algebra remains a
           scientific mystery.
         </p>
-        <div class="fact-line"></div>
       </article>
 
-      <article class="fact reveal">
+      <article class="fact-card reveal">
         <div class="fact-number">02</div>
-        <div class="fact-tag">MATHS DEPARTMENT</div>
+        <div class="fact-tag">MATHEMATICS DEPARTMENT</div>
         <h3>Certified Maths Allergist</h3>
         <p>
           Give you a biology textbook and you’re unstoppable.
           Put a single maths problem in front of you and it’s an
           immediate system crash. Honestly, fair enough.
         </p>
-        <div class="fact-line"></div>
       </article>
 
-      <article class="fact reveal">
+      <article class="fact-card reveal">
         <div class="fact-number">03</div>
-        <div class="fact-tag">TRANSPORT DEPARTMENT</div>
+        <div class="fact-tag">TRANSPORT & EXPLORATION</div>
         <h3>Professional Bunk Artist</h3>
         <p>
           Sitting still in one classroom was never your style.
           Half of our best school memories are just walking around
           the hallways with nowhere particular to go.
         </p>
-        <div class="fact-line"></div>
       </article>
 
-      <article class="fact reveal">
+      <article class="fact-card reveal">
         <div class="fact-number">04</div>
-        <div class="fact-tag">FUEL DEPARTMENT</div>
+        <div class="fact-tag">FUEL & MAINTENANCE</div>
         <h3>Powered by Food & H2O</h3>
         <p>
           Forget photosynthesis—your entire survival depends on
           good food within arm’s reach and an emotional-support
           water bottle that never stays full for long.
         </p>
-        <div class="fact-line"></div>
       </article>
 
     </div>
   </div>
 </section>
 
-<!-- HYDRATION -->
-<section class="hydration-section">
+<!-- HYDRATION STATION -->
+<section class="hydration-section" id="hydration">
   <div class="container hydration-layout">
 
     <div class="hydration-copy reveal">
 
       <div class="kicker">CHAPTER 04 / EMERGENCY SERVICES</div>
 
-      <h2>Keep Divanshika Alive Today.</h2>
+      <h2>Keep Divanshika Alive Today</h2>
 
       <p>
         Because we both know you cannot survive an hour without
         water or something good to eat.
       </p>
 
-      <button class="water-btn" onclick="refillWater()">
-        REFILL WATER & SEND FOOD →
+      <button class="hydration-control" id="refillButton"
+              onclick="refillWater()">
+        REFILL WATER & SEND FOOD
       </button>
 
     </div>
 
-    <div class="water-dashboard reveal">
-
-      <small>OFFICIAL HYDRATION MONITOR</small>
+    <div class="vessel-area reveal">
 
       <div class="bottle">
+        <div class="bottle-cap"></div>
 
         <div class="water" id="water">
           <div class="wave"></div>
         </div>
 
-        <div class="bottle-label">DIVANSHIKA / H2O</div>
-
+        <div class="bottle-label">DIVANSHIKA</div>
       </div>
 
-      <div class="water-value" id="waterValue">30%</div>
-      <div class="water-status">HYDRATION RESERVES</div>
+      <div class="water-percent" id="waterPercent">30%</div>
+      <div class="water-caption">OFFICIAL HYDRATION STATUS</div>
+
+      <!-- EMERGENCY RECEIPT -->
+      <div class="receipt">
+        <div class="receipt-heading">
+          EMERGENCY DISPATCH RECEIPT
+        </div>
+
+        <div id="receiptItems" aria-live="polite">
+          <div class="receipt-empty">
+            Awaiting first emergency dispatch...
+          </div>
+        </div>
+      </div>
 
     </div>
-
   </div>
 </section>
 
-<!-- BUNK PASS -->
-<section class="pass-section" id="pass">
+<!-- OFFICIAL PASS -->
+<section class="pass-section" id="bunkpass">
   <div class="container">
 
     <div class="center reveal">
       <div class="kicker">CHAPTER 05 / OFFICIAL DOCUMENTATION</div>
-      <h2 class="section-title">Privileges Must Be Recognized.</h2>
-      <p class="section-desc">
-        An extremely important document. Handle accordingly.
+      <h2 class="section-title">A Very Important Authorization</h2>
+      <p class="section-subtitle">
+        Some privileges should never need a permission slip.
       </p>
     </div>
 
-    <article class="pass reveal">
+    <div class="pass reveal" id="pass">
 
-      <div class="pass-header">
+      <div class="pass-top">
         <div>
-          <div class="kicker">INSTITUTIONAL DOCUMENT / 2026</div>
+          <small>INSTITUTIONAL DOCUMENT / 2026</small>
           <h3>OFFICIAL SCHOOL CORRIDOR & BUNK PASS</h3>
         </div>
 
-        <div class="mono" style="font-size:10px;color:var(--green)">
-          PASS / 009
-        </div>
+        <svg class="icon" style="color:var(--green)">
+          <use href="#leaf"/>
+        </svg>
       </div>
 
       <div class="pass-body">
 
-        <div>
-          <div class="pass-field">
-            <small>ISSUED TO</small>
-            <p>Divanshika Rattoree</p>
-          </div>
-
-          <div class="pass-field">
-            <small>VALID DATE</small>
-            <p>9 December (Lifetime Renewal)</p>
-          </div>
+        <div class="pass-field">
+          <small>ISSUED TO</small>
+          <p>Divanshika Rattoree</p>
         </div>
 
-        <div>
-          <div class="pass-field">
-            <small>AUTHORIZED PRIVILEGES</small>
-            <p class="privileges">
-              Exempt from all Maths lectures. Authorized to roam
-              the corridors freely, take unlimited water breaks,
-              and eat whenever hungry.
-            </p>
-          </div>
+        <div class="pass-field">
+          <small>VALID DATE</small>
+          <p>9 December (Lifetime Renewal)</p>
+        </div>
+
+        <div class="pass-field">
+          <small>AUTHORIZED PRIVILEGES</small>
+          <p class="privileges">
+            Exempt from all Maths lectures. Authorized to roam the
+            corridors freely, take unlimited water breaks, and eat
+            whenever hungry.
+          </p>
         </div>
 
       </div>
 
-      <div class="pass-footer">
-
+      <div class="pass-bottom">
         <div>
-          <div class="mono" style="font-size:8px;color:#929184">
-            ISSUING AUTHORITY
-          </div>
-          <div class="pass-signature">Your corridor companion</div>
+          <small style="font-size:9px;color:#999">ISSUED BY</small>
+          <div class="signature">Your corridor companion</div>
         </div>
 
-        <button class="stamp-button" onclick="stampPass()">
+        <button class="stamp-btn" onclick="stampPass()">
           STAMP PASS
         </button>
-
       </div>
 
-      <div class="stamp" id="stamp">
+      <div class="ink-stamp" id="stamp">
         APPROVED<br>9 DEC
       </div>
 
-    </article>
+    </div>
+
+    <!-- REVEALED AFTER STAMPING -->
+    <button class="save-pass-btn" id="savePassButton"
+            onclick="downloadPass()">
+      SAVE PASS TO PHONE (PNG)
+    </button>
+
   </div>
 </section>
 
 <!-- WISHES -->
-<section>
+<section id="wishes">
   <div class="container">
 
     <div class="center reveal">
-      <div class="kicker">CHAPTER 06 / THE YEAR AHEAD</div>
-      <h2 class="section-title">Birthday Wishes.<br>Friend-Approved.</h2>
-      <p class="section-desc">
-        Four very reasonable expectations for the next chapter.
+      <div class="kicker">CHAPTER 06 / THE FUTURE</div>
+      <h2 class="section-title">Birthday Wishes (Friend-Approved)</h2>
+      <p class="section-subtitle">
+        A few reasonable demands for the year ahead.
       </p>
     </div>
 
@@ -1515,20 +1565,18 @@ section {padding:115px 0;position:relative}
 </section>
 
 <!-- FINAL NOTE -->
-<section class="note-section">
+<section class="note-section" id="birthday-note">
   <div class="container">
 
     <div class="center reveal">
-      <div class="kicker">FINAL CHAPTER / PERSONAL CORRESPONDENCE</div>
-      <h2 class="section-title">Before You Go...</h2>
-      <p class="section-desc">
-        One last thing. No roasting for approximately thirty seconds.
+      <div class="kicker">FINAL CHAPTER / A PERSONAL NOTE</div>
+      <h2 class="section-title">A Quick Note For Your Birthday</h2>
+      <p class="section-subtitle">
+        No formalities. Just something worth saying.
       </p>
     </div>
 
     <article class="notebook reveal">
-
-      <div class="note-label">09 DECEMBER / PERSONAL NOTE</div>
 
       <h2>Happy Birthday, Divanshika!</h2>
 
@@ -1564,174 +1612,474 @@ section {padding:115px 0;position:relative}
         Stay the same. (Except maybe improve your maths.)
       </div>
 
+      <div class="personal-signature">
+        — Aayush
+      </div>
+
     </article>
 
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="footer">
-
-  <div class="container">
-
-    <div class="footer-main">
-      <div class="footer-title">
-        END OF FILE.<br>
-        NOT THE STORY.
-      </div>
-
-      <div class="footer-side">
-        THE CORRIDOR CHRONICLES<br>
-        PREPARED FOR DIVANSHIKA RATTOREE<br>
-        09 / 12 / 2026
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>AN UNOFFICIAL DOCUMENTATION OF FRIENDSHIP</span>
-      <span>CLASS 9 → TODAY → WHAT'S NEXT</span>
-    </div>
-
-  </div>
+<footer>
+  <p>AN UNOFFICIAL DOCUMENTATION OF A VERY REAL FRIENDSHIP</p>
+  <p>PREPARED FOR <strong>DIVANSHIKA RATTOREE</strong></p>
+  <p>09 / 12 / 2026 — END OF FILE</p>
 </footer>
 
-<div class="toast" id="toast"></div>
-
-<button class="top-button" id="topButton"
-onclick="window.scrollTo({top:0,behavior:'smooth'})"
-aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 
-// SCROLL REVEALS
-const observer = new IntersectionObserver(entries => {
+/* =====================================
+   1. SCROLL PROGRESS
+===================================== */
+
+function updateProgress() {
+  const scrollTop =
+    window.scrollY || document.documentElement.scrollTop;
+
+  const scrollHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollHeight > 0
+    ? (scrollTop / scrollHeight) * 100
+    : 0;
+
+  document.getElementById('scrollProgress').style.width =
+    progress + '%';
+}
+
+window.addEventListener('scroll', updateProgress, { passive:true });
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
+
+/* =====================================
+   2. STAGGERED SCROLL REVEAL
+===================================== */
+
+const revealObserver = new IntersectionObserver(entries => {
+
   entries.forEach(entry => {
+
     if (entry.isIntersecting) {
+
       const siblings = [...entry.target.parentElement.children];
       const index = siblings.indexOf(entry.target);
 
       entry.target.style.transitionDelay =
-        Math.min(index * 75, 350) + 'ms';
+        Math.min(index * 90, 400) + 'ms';
 
       entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, {threshold:0.12});
 
-document.querySelectorAll('.reveal').forEach(el => {
-  observer.observe(el);
+      revealObserver.unobserve(entry.target);
+    }
+
+  });
+
+}, { threshold:0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  revealObserver.observe(element);
 });
 
-// BACK TO TOP
-const topButton = document.getElementById('topButton');
 
-window.addEventListener('scroll', () => {
-  topButton.classList.toggle('visible', window.scrollY > 600);
-}, {passive:true});
+/* =====================================
+   3. TOAST NOTIFICATIONS
+===================================== */
 
-// TOAST
-let toastTimer;
+let toastTimeout;
 
 function showToast(message) {
+
   const toast = document.getElementById('toast');
 
   toast.textContent = message;
   toast.classList.add('show');
 
-  clearTimeout(toastTimer);
+  clearTimeout(toastTimeout);
 
-  toastTimer = setTimeout(() => {
+  toastTimeout = setTimeout(() => {
     toast.classList.remove('show');
   }, 4500);
 }
 
-// GEOMETRIC CELEBRATION
+
+/* =====================================
+   4. GEOMETRIC CONFETTI
+===================================== */
+
 function particles() {
-  const shapes = ['■','◆','●','▰'];
-  const colors = [
-    '#234E3C',
-    '#3B82F6',
-    '#D97706',
-    '#B84A3B',
-    '#899B81'
-  ];
 
-  for (let i = 0; i < 45; i++) {
-    const p = document.createElement('div');
+  const symbols = ['■','◆','●','▰'];
 
-    p.className = 'particle';
-    p.textContent = shapes[
-      Math.floor(Math.random() * shapes.length)
-    ];
+  for (let i = 0; i < 40; i++) {
 
-    p.style.left = Math.random() * 100 + 'vw';
-    p.style.color = colors[
-      Math.floor(Math.random() * colors.length)
-    ];
+    const particle = document.createElement('div');
 
-    p.style.fontSize = (7 + Math.random() * 10) + 'px';
-    p.style.animationDelay = Math.random() * 1.2 + 's';
+    particle.className = 'particle';
 
-    p.style.setProperty(
+    particle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = Math.random() * 100 + 'vw';
+
+    particle.style.color =
+      ['#234E3C','#3B82F6','#D97706','#8B9B88']
+      [Math.floor(Math.random() * 4)];
+
+    particle.style.fontSize =
+      (8 + Math.random() * 10) + 'px';
+
+    particle.style.animationDelay =
+      Math.random() * 1.2 + 's';
+
+    particle.style.setProperty(
       '--drift',
-      (Math.random() * 150 - 75) + 'px'
+      (Math.random() * 140 - 70) + 'px'
     );
 
-    document.body.appendChild(p);
+    document.body.appendChild(particle);
 
-    setTimeout(() => p.remove(), 5000);
+    setTimeout(() => particle.remove(), 5000);
   }
 }
 
-// HERO
+
+/* =====================================
+   5. HERO CELEBRATION
+===================================== */
+
 function startCelebration() {
+
   particles();
 
   showToast(
     'Birthday mode activated. Maths has been temporarily removed from the syllabus.'
   );
-
-  document.getElementById('story').scrollIntoView({
-    behavior:'smooth'
-  });
 }
 
-// WATER REFILL
-let refilled = false;
+
+/* =====================================
+   6. MATHS TOLERANCE TEST
+===================================== */
+
+let diagnosticRunning = false;
+
+function runDiagnostic() {
+
+  if (diagnosticRunning) return;
+
+  diagnosticRunning = true;
+
+  const banner = document.getElementById('diagnosticBanner');
+  const button = document.querySelector('.diagnostic-control');
+
+  button.disabled = true;
+  button.style.opacity = '.55';
+
+  banner.className = 'diagnostic-banner error';
+
+  banner.textContent =
+    'CRITICAL ERROR: ALGEBRA DETECTED — INITIATING CORRIDOR EVACUATION';
+
+  setTimeout(() => {
+
+    banner.className = 'diagnostic-banner success';
+
+    banner.textContent =
+      'BIOLOGY MODE RESTORED: SYSTEM STABLE';
+
+  }, 1600);
+
+  setTimeout(() => {
+
+    button.disabled = false;
+    button.style.opacity = '1';
+
+    diagnosticRunning = false;
+
+  }, 3000);
+}
+
+
+/* =====================================
+   7. STAGED HYDRATION DISPATCH
+===================================== */
+
+const hydrationStages = [
+
+  {
+    level:65,
+    message:'+500ml Cold Water Dispatched'
+  },
+
+  {
+    level:100,
+    message:'+Emergency Snack Ration Added'
+  },
+
+  {
+    level:100,
+    message:'100% Hydrated — Ready to Bunk'
+  }
+
+];
+
+let hydrationStage = 0;
 
 function refillWater() {
-  document.getElementById('water').style.height = '100%';
-  document.getElementById('waterValue').textContent = '100%';
+
+  const water = document.getElementById('water');
+  const percent = document.getElementById('waterPercent');
+  const receipt = document.getElementById('receiptItems');
+  const button = document.getElementById('refillButton');
+
+  if (hydrationStage >= hydrationStages.length) {
+
+    showToast(
+      'Hydration system already at maximum capacity. No further refills required.'
+    );
+
+    return;
+  }
+
+  const stage = hydrationStages[hydrationStage];
+
+  water.style.height = stage.level + '%';
+  percent.textContent = stage.level + '%';
+
+  // Remove the empty receipt placeholder.
+  const empty = receipt.querySelector('.receipt-empty');
+
+  if (empty) empty.remove();
+
+  // Append a new receipt line.
+  const line = document.createElement('div');
+
+  line.className = 'receipt-line';
+  line.textContent =
+    String(hydrationStage + 1).padStart(2,'0') +
+    '  /  ' + stage.message;
+
+  receipt.appendChild(line);
+
+  hydrationStage++;
 
   particles();
 
-  showToast(
-    'Water tank refilled to 100%, emergency snacks delivered, and maths has been officially banned for all of 9 December.'
-  );
+  if (hydrationStage < hydrationStages.length) {
 
-  refilled = true;
+    button.textContent =
+      hydrationStage === 1
+      ? 'DISPATCH EMERGENCY SNACKS'
+      : 'COMPLETE HYDRATION CHECK';
+
+    showToast(stage.message);
+
+  } else {
+
+    button.textContent = 'HYDRATION SYSTEM: 100%';
+
+    showToast(
+      'Water tank refilled to 100%, emergency snacks delivered, and maths has been officially banned for all of 9 December.'
+    );
+  }
 }
 
-// PASS STAMP
+
+/* =====================================
+   8. OFFICIAL BUNK PASS STAMP
+===================================== */
+
 let stamped = false;
 
 function stampPass() {
+
   const stamp = document.getElementById('stamp');
+  const saveButton = document.getElementById('savePassButton');
 
-  stamp.classList.remove('show');
+  stamp.classList.remove('approved');
+
+  // Restart stamp animation.
   void stamp.offsetWidth;
-  stamp.classList.add('show');
 
-  showToast(
-    stamped
-      ? 'Pass revalidated. All privileges remain active.'
-      : 'Official status: APPROVED. Corridor access granted.'
-  );
+  stamp.classList.add('approved');
 
-  stamped = true;
+  // Reveal PNG download button.
+  saveButton.classList.add('visible');
+
+  if (!stamped) {
+
+    showToast('Official status: APPROVED. Corridor access granted.');
+
+    stamped = true;
+
+  } else {
+
+    showToast('Pass revalidated. All privileges remain active.');
+  }
+}
+
+
+/* =====================================
+   9. DOWNLOAD STAMPED PASS AS PNG
+   PURE HTML5 CANVAS
+===================================== */
+
+function downloadPass() {
+
+  if (!stamped) {
+    showToast('Please stamp the pass before downloading.');
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+
+  // High-resolution 2x export.
+  const scale = 2;
+
+  canvas.width = 1200 * scale;
+  canvas.height = 760 * scale;
+
+  const ctx = canvas.getContext('2d');
+
+  ctx.scale(scale, scale);
+
+  const width = 1200;
+  const height = 760;
+
+  // Background paper.
+  ctx.fillStyle = '#FFFCF4';
+  ctx.fillRect(0,0,width,height);
+
+  // Subtle paper grain.
+  for (let i = 0; i < 1800; i++) {
+
+    ctx.fillStyle = i % 2
+      ? 'rgba(100,90,60,0.025)'
+      : 'rgba(255,255,255,0.25)';
+
+    const x = Math.random() * width;
+    const y = Math.random() * height;
+
+    ctx.fillRect(x,y,2,2);
+  }
+
+  // Dashed outside border.
+  ctx.strokeStyle = '#AFA796';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([13,10]);
+
+  ctx.strokeRect(35,35,width-70,height-70);
+
+  ctx.setLineDash([]);
+
+  // Header line.
+  ctx.fillStyle = '#234E3C';
+  ctx.font = 'bold 19px Arial';
+
+  ctx.fillText('INSTITUTIONAL DOCUMENT / 2026', 85,105);
+
+  ctx.font = 'bold 37px Arial';
+  ctx.fillText('OFFICIAL SCHOOL CORRIDOR', 85,170);
+  ctx.fillText('& BUNK PASS', 85,215);
+
+  ctx.fillStyle = '#D97706';
+  ctx.fillRect(85,245,1030,3);
+
+  // Issued to.
+  ctx.fillStyle = '#858175';
+  ctx.font = 'bold 15px Arial';
+  ctx.fillText('ISSUED TO',85,310);
+
+  ctx.fillStyle = '#1F2937';
+  ctx.font = 'bold 35px Arial';
+  ctx.fillText('Divanshika Rattoree',85,360);
+
+  // Validity.
+  ctx.fillStyle = '#858175';
+  ctx.font = 'bold 15px Arial';
+  ctx.fillText('VALID DATE',85,425);
+
+  ctx.fillStyle = '#1F2937';
+  ctx.font = '24px Arial';
+  ctx.fillText('9 December — Lifetime Renewal',85,465);
+
+  // Privileges.
+  ctx.fillStyle = '#858175';
+  ctx.font = 'bold 15px Arial';
+  ctx.fillText('AUTHORIZED PRIVILEGES',85,525);
+
+  ctx.fillStyle = '#414B43';
+  ctx.font = '19px Arial';
+
+  ctx.fillText('Exempt from Maths lectures.',85,570);
+  ctx.fillText('Unlimited corridor access, water breaks and food privileges.',85,605);
+
+  // Signature.
+  ctx.fillStyle = '#234E3C';
+  ctx.font = 'italic 23px cursive';
+  ctx.fillText('Your corridor companion',85,675);
+
+  // Approved ink stamp.
+  ctx.save();
+
+  ctx.translate(965,400);
+  ctx.rotate(-Math.PI/10);
+
+  ctx.strokeStyle = '#B44437';
+  ctx.fillStyle = '#B44437';
+
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.arc(0,0,112,0,Math.PI*2);
+  ctx.stroke();
+
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(0,0,98,0,Math.PI*2);
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+
+  ctx.font = 'bold 24px Arial';
+  ctx.fillText('APPROVED',0,-7);
+
+  ctx.font = 'bold 27px Arial';
+  ctx.fillText('9 DEC',0,32);
+
+  ctx.restore();
+
+  // Download image.
+  canvas.toBlob(blob => {
+
+    if (!blob) {
+
+      showToast('Could not generate the pass image. Please try again.');
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'Divanshika-Bunk-Pass.png';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+    showToast('Your official stamped bunk pass is ready to save.');
+
+  }, 'image/png');
 }
 
 </script>
+
 </body>
 </html>
